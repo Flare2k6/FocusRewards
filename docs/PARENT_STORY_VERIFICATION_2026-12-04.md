@@ -14,6 +14,15 @@ The film is integrated into the homepage Parent section, the previously blank Pa
 
 Open these in desktop Chrome. The preview server is bound to this computer only. A hidden detached desktop server was started for the morning handoff. If the computer restarts, double-click `Start-FocusRewards.cmd`; it checks or starts the server and opens Chrome. No startup task, scheduled check, recurring automation or system setting was created. The computer must be awake for local links to work.
 
+## Public website and repository
+
+- Website: https://flare2k6.github.io/FocusRewards/
+- Parent film: https://flare2k6.github.io/FocusRewards/pages/parents.html
+- App: https://flare2k6.github.io/FocusRewards/pages/demo.html
+- Repository: https://github.com/Flare2k6/FocusRewards
+
+Public deployment was verified directly in desktop Chrome after commit `64286afb4a9c0edca68fdd2048df5b2b2effc9ee`. The new parent page, poster, silent 12-second 1280×720 movie and 10-second 1280-wide child movie loaded from the public GitHub Pages domain. Parent playback was resumed and its time advanced. The public app Parent tab and 390×844 layout passed, without horizontal overflow or inspected console errors. The public app's new parent-video source remained absent while the Child tab was shown. Public links do not depend on the local server or on keeping this computer awake. A follow-up commit includes the release-builder packaging correction and this verification note.
+
 ## Blender render and asset checks
 
 - Blender 5.3.0; editable source `art/parent-support/parent-support.blend`; 210 objects, 23 animated objects, editable hierarchical poses, camera, materials, lights and timeline markers.
@@ -45,7 +54,7 @@ Open these in desktop Chrome. The preview server is bound to this computer only.
 - All project `.js` and `.cjs` files passed `node --check`; unchanged bundled vendor code was excluded from that project-source pass.
 - `node website/tools/check-site.cjs` — 9 HTML files checked, no missing local references; parent page HTTP 200; video byte range HTTP 206 with 1024 requested bytes; invalid range HTTP 416; H.264 signature, metadata-first layout and a 2 MB movie budget passed.
 - `node website/tools/build-release.cjs` — generated a self-contained website/app release.
-- Existing-file fingerprint audit: only `index.html`, `pages/demo.html` and the formerly blank `pages/parents.html` changed; 43 pre-existing website files were unchanged, including the other task's child-animation player and app logic. Backups and baseline fingerprints are under `docs/parent-support-backup-2026-12-04/` locally.
+- Existing-file fingerprint audit: `index.html`, `pages/demo.html`, the formerly blank `pages/parents.html`, and the release builder changed; 42 pre-existing website files were unchanged, including the other task's child-animation player and app logic. The release builder now also packages the server, launcher tools and tests so the handoff works after extraction. Backups and baseline fingerprints are under `docs/parent-support-backup-2026-12-04/` locally.
 - Related project chats were read: Chrome Links Provided; Create FocusRewards Blender animation; Preview FocusRewards animations live. Both earlier implementation tasks had completed; no conflicting active editor was identified. No new agent or recurring check was launched.
 
 ## Commands to reproduce
