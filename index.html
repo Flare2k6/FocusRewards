@@ -9,6 +9,13 @@
       content="FocusRewards turns focused, off-phone time into stars and real-world rewards for families."
     />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="focus-model.css" />
+    <script defer src="focus-model.js"></script>
+    <link rel="stylesheet" href="focus-journey.css" />
+    <script defer src="focus-journey.js"></script>
+    <link rel="stylesheet" href="parent-support.css" />
+    <script defer src="parent-support.js"></script>
+    <link rel="stylesheet" href="focus-atmosphere.css" />
   </head>
   <body>
     <header class="site-header">
@@ -41,7 +48,7 @@
             <a href="pages/businesses.html">Businesses</a>
           </div>
         </div>
-        <a class="nav-cta" href="pages/download.html">Download App</a>
+        <a class="nav-cta" href="pages/demo.html">Try the Preview</a>
       </nav>
     </header>
 
@@ -55,7 +62,7 @@
             focused minutes become stars, kids request rewards, and parents approve what fits.
           </p>
           <div class="hero-actions">
-            <a class="button primary" href="#loop">Preview the App</a>
+            <a class="button primary" href="pages/demo.html">Try the Interactive Preview</a>
             <a class="button secondary" href="#mission">Explore the Mission</a>
           </div>
           <div class="trust-row" aria-label="Product highlights">
@@ -132,13 +139,17 @@
         </div>
       </section>
 
+      <section class="journey-feature" aria-labelledby="journey-heading">
+        <div><p class="section-label">SMALL STEPS. BRIGHT REWARDS.</p><h2 id="journey-heading">A little focus.<br>A golden moment.</h2><p>Walk along with our little explorer, reach for a star, and celebrate a moment well spent.</p><a href="pages/demo.html">Earn your own demo stars</a></div>
+        <focus-journey><a href="assets/animations/star-journey/star-journey.mp4">Watch the FocusRewards star journey</a></focus-journey>
+      </section>
       <section class="showcase section-pad" id="showcase">
         <div class="section-heading centered">
           <p class="section-label">App Preview</p>
           <h2>One reward loop, two trusted views.</h2>
           <p>
             Flip through the core prototype screens: child focus, parent controls, and the Star
-            Shop. This gives the page more movement and makes the app story easier to see.
+            Shop. Try the interactive preview to earn demo stars and review a reward request.
           </p>
         </div>
 
@@ -199,8 +210,8 @@
                   <strong>Star Shop</strong>
                 </div>
                 <div class="shop-mini-card">Family Movie Night <span>Available</span></div>
-                <div class="shop-mini-card">Smoothie Gift Card <span>Pending</span></div>
-                <div class="shop-mini-card">Bike Shop Credit <span>Approved</span></div>
+                <div class="shop-mini-card">Smoothies Together <span>Pending</span></div>
+                <div class="shop-mini-card">Bike Ride &amp; Picnic <span>Approved</span></div>
               </div>
               <div class="slide-copy">
                 <h3>Star Shop rewards</h3>
@@ -294,6 +305,9 @@
           <div class="wide-progress">
             <span style="width: 78%"></span>
           </div>
+          <focus-model class="child-garden" src="assets/models/focus-garden.glb" label="focus garden">
+            <img src="assets/models/focus-garden.png" alt="A miniature garden with a sprout and small flowers in a ceramic planter." loading="lazy" />
+          </focus-model>
           <div class="reward-balance">
             <span>&#9733;</span>
             <div>
@@ -310,13 +324,27 @@
       </section>
 
       <section class="experience parent-experience section-pad" id="parent">
+        <figure class="parent-story" aria-labelledby="parent-story-title">
+          <parent-support-story>
+            <img src="assets/animations/parent-support/poster.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Two separate rooms: a parent with a phone and a child with an open book. A shared progress summary shows a family movie night reward approved." />
+            <video hidden loop muted playsinline preload="none" width="1280" height="720" aria-hidden="true" disablepictureinpicture disableremoteplayback></video>
+            <button hidden class="parent-story-control" type="button">Pause animation</button>
+          </parent-support-story>
+          <figcaption>
+            <strong id="parent-story-title">A little trust. A shared goal.</strong>
+            <p>A child finishes a focus session. From another room, their parent reviews a shared progress summary, checks the family-set star cap, and approves a movie night reward. A small check-in becomes something to celebrate together.</p>
+            <p class="parent-story-note">Illustrated concept with sample data. Remote syncing and separate parent accounts are planned; this preview does not monitor a child or provide live device tracking.</p>
+            <details><summary>Read the animation story</summary><p>The child finishes a reading session and earns a golden star. The parent looks down at their phone. A sample summary shows 20 focused minutes, 40 earned stars, a daily cap of 120 stars, and a request for family movie night. The parent taps to approve it, smiles and gives a relaxed nod. The child raises their arms as small golden stars appear. Both keep their own space.</p></details>
+            <p data-story-status role="status" aria-live="polite"></p>
+          </figcaption>
+        </figure>
         <div class="panel dashboard-panel">
           <div class="dashboard-top">
             <div>
               <strong>Parent Dashboard</strong>
-              <small>PIN protected</small>
+              <small>Parent preview</small>
             </div>
-            <span class="status-pill">Safe controls</span>
+            <span class="status-pill">Family rules</span>
           </div>
           <div class="dashboard-metrics">
             <div>
@@ -339,7 +367,7 @@
           </label>
           <label class="control-row">
             <span>Daily cap</span>
-            <input type="range" min="60" max="200" value="120" />
+            <input type="range" min="20" max="200" step="10" value="120" />
             <strong>120</strong>
           </label>
           <div class="approval-card large">
@@ -356,47 +384,52 @@
             controls, child progress, and approval states before a reward is redeemed.
           </p>
           <ul class="feature-list">
-            <li>Parent-created rewards and gift card-style rewards</li>
+            <li>Parent-created rewards and family experiences</li>
             <li>Redemption requests with pending and approved states</li>
             <li>Star rate controls and daily cap controls</li>
-            <li>Parent PIN/sign-in protection planned for secure access</li>
+            <li>Separate parent sign-in planned for the production app</li>
           </ul>
+          <a class="button secondary" href="pages/parents.html">Explore the parent story</a>
         </div>
       </section>
 
       <section class="shop section-pad" id="shop">
-        <div class="section-heading">
-          <p class="section-label">Star Shop</p>
-          <h2>Rewards that feel real.</h2>
-          <p>
-            Sample reward cards mirror the app prototype: parent-created family rewards,
-            gift card-style rewards, and clear redemption states.
-          </p>
+        <div class="shop-intro">
+          <div class="section-heading">
+            <p class="section-label">Star Shop</p>
+            <h2>Rewards that feel real.</h2>
+            <p>
+              Save up stars from focus sessions, then ask a parent to trade them for an experience together.
+            </p>
+          </div>
+          <focus-model class="shop-medallion" src="assets/models/reward-star.glb" label="reward star" elevation="13">
+            <img src="assets/models/reward-star.png" alt="A gold and enamel reward medallion with a raised star." loading="lazy" />
+          </focus-model>
         </div>
         <div class="reward-grid">
           <article class="reward-card">
             <span class="reward-icon">&#9733;</span>
             <h3>Family Movie Night</h3>
             <p>60 stars</p>
-            <button type="button" data-status="Approved" data-reward="Family Movie Night">Approved</button>
+            <button type="button" data-status="Preview" data-reward="Family Movie Night">Preview reward</button>
           </article>
           <article class="reward-card">
             <span class="reward-icon yellow">&#9733;</span>
-            <h3>Smoothie Gift Card</h3>
+            <h3>Smoothies Together</h3>
             <p>80 stars</p>
-            <button type="button" data-status="Approved" data-reward="Smoothie Gift Card">Approved</button>
+            <button type="button" data-status="Preview" data-reward="Smoothies Together">Preview reward</button>
           </article>
           <article class="reward-card">
             <span class="reward-icon blue">&#9733;</span>
-            <h3>Bike Shop Credit</h3>
+            <h3>Bike Ride &amp; Picnic</h3>
             <p>120 stars</p>
-            <button type="button" data-status="Approved" data-reward="Bike Shop Credit">Approved</button>
+            <button type="button" data-status="Preview" data-reward="Bike Ride &amp; Picnic">Preview reward</button>
           </article>
           <article class="reward-card">
             <span class="reward-icon coral">&#9733;</span>
-            <h3>Later Bedtime</h3>
-            <p>45 stars</p>
-            <button type="button" data-status="Approved" data-reward="Later Bedtime">Approved</button>
+            <h3>Pick Family Dinner</h3>
+            <p>20 stars</p>
+            <button type="button" data-status="Preview" data-reward="Pick Family Dinner">Preview reward</button>
           </article>
         </div>
       </section>
@@ -413,7 +446,7 @@
               reward loop, parent dashboard, Star Shop, settings, and child progress views.
             </p>
             <p>
-              Future upgrades include Firebase, real usage tracking, a secure star ledger,
+              Future upgrades include family sync, native usage tracking, a secure star ledger,
               stronger parent sign-in protection, and gift card API partners.
             </p>
           </div>
@@ -423,10 +456,10 @@
       <section class="prototype section-pad" id="prototype">
         <div class="section-heading centered">
           <p class="section-label">Prototype Demo</p>
-          <h2>Built to show the full reward loop for judging.</h2>
+          <h2>Try a little focus. Follow a reward from start to finish.</h2>
           <p>
-            The current prototype uses local seeded demo state. Real iOS/Android screen-time
-            APIs, Firebase sync, and production tracking are planned later.
+            The interactive preview saves sample stars and requests in this browser. Try a
+            10-second session, choose a reward, and switch to the parent view to review it.
           </p>
         </div>
         <div class="demo-board">
@@ -457,12 +490,11 @@
         </div>
         <a
           class="button primary demo-button"
-          href="#"
-          data-replit-url="https://foothill-innovation-challenge-2026-01-child-home-focu--keioashj.replit.app"
+          href="pages/demo.html"
           target="_blank"
           rel="noopener"
         >
-          Open Live Replit Demo
+          Try the Interactive Preview
         </a>
       </section>
 
@@ -487,11 +519,11 @@
       <section class="final-cta section-pad">
         <h2>Ready to preview FocusRewards?</h2>
         <p>
-          The app download is not live yet, but the website can still show the product story,
-          prototype flow, and roadmap clearly for the challenge.
+          The browser preview is ready to explore. Native app downloads and verified
+          device tracking are still in development.
         </p>
         <div class="hero-actions">
-          <a class="button primary" href="pages/download.html">View Download Preview</a>
+          <a class="button primary" href="pages/demo.html">Try FocusRewards</a>
           <a class="button secondary" href="#shop">See Star Shop</a>
         </div>
       </section>

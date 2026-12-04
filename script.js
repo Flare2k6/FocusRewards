@@ -1,7 +1,7 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const siteNav = document.querySelector(".site-nav");
 const toast = document.querySelector(".toast");
-const demoButton = document.querySelector(".demo-button");
+const demoButtons = Array.from(document.querySelectorAll(".demo-button"));
 const demoStages = Array.from(document.querySelectorAll(".demo-stage"));
 const rewardButtons = Array.from(document.querySelectorAll(".reward-card button"));
 const navDropdowns = Array.from(document.querySelectorAll(".nav-dropdown"));
@@ -12,9 +12,7 @@ const carouselNext = document.querySelector(".carousel-arrow.next");
 let carouselIndex = 0;
 let toastTimer;
 
-const liveDemoUrl =
-  demoButton?.dataset.replitUrl?.trim() ||
-  "https://foothill-innovation-challenge-2026-01-child-home-focu--keioashj.replit.app";
+const liveDemoUrl = new URL("pages/demo.html", document.currentScript.src).href;
 
 function showToast(message, actionLabel, actionUrl) {
   if (!toast) return;
@@ -89,6 +87,8 @@ document.addEventListener("click", (event) => {
 document.addEventListener("keydown", (event) => {
   if (event.key !== "Escape") return;
   closeDropdowns();
+  siteNav?.classList.remove("open");
+  menuToggle?.setAttribute("aria-expanded", "false");
 });
 
 document.querySelectorAll('a[href*="#"]').forEach((link) => {
@@ -127,10 +127,12 @@ function showCarouselSlide(index) {
 
   carouselSlides.forEach((slide, slideIndex) => {
     slide.classList.toggle("active", slideIndex === carouselIndex);
+    slide.setAttribute("aria-hidden", String(slideIndex !== carouselIndex));
   });
 
   carouselDots.forEach((dot, dotIndex) => {
     dot.classList.toggle("active", dotIndex === carouselIndex);
+    dot.setAttribute("aria-pressed", String(dotIndex === carouselIndex));
   });
 }
 
@@ -160,28 +162,16 @@ demoStages.forEach((stage) => {
   });
 });
 
-if (demoButton) {
-  demoButton.addEventListener("click", (event) => {
-    if (!liveDemoUrl || liveDemoUrl === "PASTE_YOUR_REPLIT_LINK_HERE" || !liveDemoUrl.startsWith("http")) {
-      event.preventDefault();
-      showToast("Paste your live Replit URL into data-replit-url first.");
-      return;
-    }
-
-    event.preventDefault();
-    window.open(liveDemoUrl, "_blank", "noopener,noreferrer");
-  });
-}
+demoButtons.forEach((button) => { button.href = liveDemoUrl; });
 
 rewardButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    const rewardName = button.dataset.reward || "This reward";
-    button.dataset.status = "Approved";
-    button.textContent = "Approved";
-    showToast(
-      `${rewardName} is approved in this website preview. Open the demo app to request rewards live.`,
-      "Open demo app",
-      liveDemoUrl
-    );
+  button.addEventListener("click", () => { window.location.href = liveDemoUrl + "#rewards"; });
+});
+
+document.querySelectorAll('.control-row input[type="range"]').forEach((input) => {
+  input.addEventListener("input", () => {
+    input.nextElementSibling.textContent = input.value + (input.max === "5" ? "/min" : "");
   });
 });
+
+showCarouselSlide(0);

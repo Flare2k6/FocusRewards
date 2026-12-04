@@ -1,0 +1,82 @@
+focus-model {
+  position: relative;
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: var(--model-aspect, 1.65);
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 52% 62%, #eef7e4 0%, #e3f0dc 63%, #d7e9d0 100%);
+  border-radius: 12px;
+}
+
+focus-model > img,
+focus-model > canvas {
+  position: absolute;
+  inset: 0 0 46px;
+  width: 100%;
+  height: calc(100% - 46px);
+  object-fit: contain;
+}
+
+focus-model:not(:defined) > img {
+  height: 100%;
+}
+
+focus-model[data-interactive] > img {
+  display: none;
+}
+
+focus-model > canvas {
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+focus-model > canvas:active {
+  cursor: grabbing;
+}
+
+focus-model .model-controls {
+  position: absolute;
+  right: 10px;
+  bottom: 7px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+focus-model .model-controls button {
+  width: auto;
+  min-width: 40px;
+  min-height: 40px;
+  margin: 0;
+  padding: 0 12px;
+  color: #214a36;
+  background: #fffffff2;
+  border: 1px solid #bdceb8;
+  border-radius: 100px;
+  font: 700 0.8rem/1.1 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+focus-model .model-controls button:hover {
+  background: #f5ffeb;
+}
+
+focus-model .model-controls button:focus-visible,
+focus-model > canvas:focus-visible {
+  outline: 3px solid #216c42;
+  outline-offset: -3px;
+}
+
+focus-model .model-status:not(:empty) {
+  position: absolute;
+  right: 8px;
+  bottom: 52px;
+  left: 8px;
+  padding: 5px 9px;
+  color: #244230;
+  background: #fffffff0;
+  border-radius: 5px;
+  font: 600 0.78rem/1.4 system-ui, sans-serif;
+}

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Try the FocusRewards family reward loop: focus, earn stars, request a reward, and review it as a parent.">
+  <title>Your little moment of focus · FocusRewards</title>
+  <link rel="stylesheet" href="../focus-model.css">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="../parent-support.css">
+  <link rel="stylesheet" href="../focus-atmosphere.css">
+  <script src="../focus-model.js" defer></script>
+  <script src="../focus-journey.js" defer></script>
+  <script src="../parent-support.js" defer></script>
+  <script src="../demo-state.js" defer></script>
+  <script src="../demo-store.js" defer></script>
+  <script src="../demo.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to your dashboard</a>
+  <header class="app-header">
+    <a class="brand" href="../index.html"><span class="brand-icon" aria-hidden="true">✦</span> FocusRewards</a>
+    <span class="preview-label"><span aria-hidden="true"></span> Interactive preview</span>
+    <a class="back-link" href="../index.html">Back to website</a>
+  </header>
+  <main id="main" class="app-shell">
+    <div class="welcome-row">
+      <div><p class="eyebrow">SMALL MOMENTS. REAL PROGRESS.</p><h1>A little focus goes a long way.</h1><p class="intro">Make room for what you love, one session at a time.</p></div>
+      <div class="role-switch" role="tablist" aria-label="Preview a family role">
+        <button id="child-tab" type="button" role="tab" aria-selected="true" aria-controls="child-view" tabindex="0">✦ Child</button>
+        <button id="parent-tab" type="button" role="tab" aria-selected="false" aria-controls="parent-view" tabindex="-1">Parent <span id="pending-badge" class="count-badge" hidden>0</span></button>
+      </div>
+    </div>
+    <div class="preview-note"><span aria-hidden="true">◈</span><p>A shared-device demo with sample stars. Progress stays in this browser. No real purchases, parent sign-in, or device tracking.</p><button id="reset-demo" class="text-button" type="button">Reset demo</button></div>
+
+    <section id="child-view" role="tabpanel" aria-labelledby="child-tab">
+      <div class="child-grid">
+        <section class="focus-card" aria-labelledby="focus-heading">
+          <div class="card-top"><span class="pill">YOUR FOCUS SPACE</span><span id="session-state" class="session-state">Ready when you are</span></div>
+          <focus-journey class="garden-scene"><a href="../assets/animations/star-journey/star-journey.mp4">Watch the FocusRewards star journey</a></focus-journey>
+          <div class="focus-content"><h2 id="focus-heading">Put your phone down.<br>Pick your world up.</h2><p id="timer-caption">Choose a little time for yourself.</p>
+            <div id="timer" class="timer" role="timer" aria-label="Time remaining" aria-live="off">15:00</div>
+            <fieldset id="duration-options" class="duration-options"><legend class="sr-only">Choose a focus duration</legend>
+              <label><input type="radio" name="duration" value="5"><span>5 min</span></label>
+              <label><input type="radio" name="duration" value="15" checked><span>15 min</span></label>
+              <label><input type="radio" name="duration" value="25"><span>25 min</span></label>
+              <label><input type="radio" name="duration" value="demo"><span>10 sec demo</span></label>
+            </fieldset>
+            <p id="earning-preview" class="earning-preview">✦ Earn up to 30 stars</p>
+            <div class="timer-actions"><button id="start-focus" class="button primary" type="button">Start my focus time</button><button id="end-focus" class="text-button" type="button" hidden>End session</button></div>
+            <p class="gentle-note">A break is okay. Your progress will be here.</p>
+          </div>
+        </section>
+        <aside class="side-cards">
+          <section class="card balance-card" aria-labelledby="balance-title"><div class="card-top"><h2 id="balance-title">Your star jar</h2><img class="balance-token" src="../assets/models/reward-star.png" width="58" height="58" alt="" decoding="async"></div><div class="balance-number"><span id="balance">42</span><span>stars to spend</span></div><p id="reserved-message" class="muted">A little effort, something to look forward to.</p><div class="progress-label"><span>Today's earning goal</span><span id="daily-count">0 / 120</span></div><progress id="daily-progress" max="120" value="0" aria-label="Stars earned today"></progress><p id="daily-tip" class="tiny">New day, fresh possibilities.</p></section>
+          <section class="card next-card"><span class="eyebrow">SOMETHING TO LOOK FORWARD TO</span><div class="reward-illustration" aria-hidden="true">✿</div><h2>Your next family moment</h2><p id="next-reward-description">Choose a reward below and send a request to your parent.</p><a class="inline-link" href="#rewards">Explore your rewards</a></section>
+          <section class="offline-card"><img src="../assets/models/trail-lantern.webp" width="58" height="58" alt="" loading="lazy"><div><h2>Take it outside</h2><p>Read a chapter, kick a ball, or just enjoy a quiet moment.</p><a href="../studio/index.html">Inspect the trail lantern</a></div></section>
+        </aside>
+      </div>
+      <section class="rewards-section" id="rewards" aria-labelledby="rewards-heading"><div class="section-title"><div><p class="eyebrow">THE GOOD STUFF</p><h2 id="rewards-heading">Time well spent. Moments well earned.</h2></div><span class="muted">Every request gets a parent's review.</span></div><div id="reward-grid" class="reward-grid"></div></section>
+      <section class="requests-section" aria-labelledby="my-requests-heading"><div class="section-title"><h2 id="my-requests-heading">Your reward requests</h2><button id="review-as-parent" class="text-button" type="button">Review as parent</button></div><div id="child-requests" class="request-list"></div></section>
+    </section>
+
+    <section id="parent-view" role="tabpanel" aria-labelledby="parent-tab" hidden>
+      <div class="parent-grid">
+        <section class="card approvals-card"><p class="eyebrow">A LITTLE ENCOURAGEMENT</p><h2>Your family's next moments.</h2><p class="muted">Review requests here. Approving spends the reserved stars; declining returns them to the available balance.</p><div id="parent-requests" class="request-list"></div></section>
+        <div class="parent-side"><section class="card settings-card"><p class="eyebrow">KEEP IT COMFORTABLE</p><h2>Your family's star rules</h2><p class="muted">Star rates apply to the next session. Daily limits update immediately.</p><label for="star-rate">Stars per minute <output id="rate-output" for="star-rate">2</output></label><input id="star-rate" type="range" min="1" max="5" value="2"><label for="daily-cap">Daily earning limit <output id="cap-output" for="daily-cap">120</output></label><input id="daily-cap" type="range" min="20" max="200" step="10" value="120"><p id="settings-status" class="tiny">Saved automatically in this browser.</p></section>
+        <section class="card"><p class="eyebrow">PROGRESS OVER PERFECTION</p><h2>Today at a glance</h2><dl class="summary-list"><div><dt>Stars earned</dt><dd id="parent-earned">0</dd></div><div><dt>Stars available</dt><dd id="parent-available">42</dd></div><div><dt>Waiting for review</dt><dd id="parent-pending">0</dd></div></dl><p class="tiny">Sample balance starts at 42 stars. This preview has no parent authentication.</p></section></div>
+      </div>
+<figure class="parent-story" aria-labelledby="parent-story-title">
+          <parent-support-story>
+            <img src="../assets/animations/parent-support/poster.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Two separate rooms: a parent with a phone and a child with an open book. A shared progress summary shows a family movie night reward approved." />
+            <video hidden loop muted playsinline preload="none" width="1280" height="720" aria-hidden="true" disablepictureinpicture disableremoteplayback></video>
+            <button hidden class="parent-story-control" type="button">Pause animation</button>
+          </parent-support-story>
+          <figcaption>
+            <strong id="parent-story-title">A little trust. A shared goal.</strong>
+            <p>A child finishes a focus session. From another room, their parent reviews a shared progress summary, checks the family-set star cap, and approves a movie night reward. A small check-in becomes something to celebrate together.</p>
+            <p class="parent-story-note">Illustrated concept with sample data. Remote syncing and separate parent accounts are planned; this preview does not monitor a child or provide live device tracking.</p>
+            <details><summary>Read the animation story</summary><p>The child finishes a reading session and earns a golden star. The parent looks down at their phone. A sample summary shows 20 focused minutes, 40 earned stars, a daily cap of 120 stars, and a request for family movie night. The parent taps to approve it, smiles and gives a relaxed nod. The child raises their arms as small golden stars appear. Both keep their own space.</p></details>
+            <p data-story-status role="status" aria-live="polite"></p>
+          </figcaption>
+        </figure>
+    </section>
+    <footer class="app-footer"><span>Less scrolling. More living.</span><a href="../index.html#mission">Made for better family moments</a></footer>
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden><span id="notice-text"></span><button id="undo-reset" type="button" hidden>Undo</button><button id="dismiss-notice" type="button" aria-label="Dismiss message">×</button></div>
+  </main>
+</body>
+</html>

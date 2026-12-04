@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Parent story browser verification</title>
+<link rel="stylesheet" href="../parent-support.css"><style>body{margin:20px;font:16px/1.5 system-ui;background:#f5f9ef;color:#174b3f}figure{max-width:900px;margin:20px 0}pre{white-space:pre-wrap}button,a{min-height:44px}a{display:inline-block;padding:10px}</style>
+<h1>Parent story browser verification</h1><p>This test page simulates a reduced-motion preference when selected. It does not change operating-system settings.</p>
+<a href="?motion=normal">Normal motion test</a><a href="?motion=reduce">Reduced motion test</a>
+<figure><parent-support-story><img src="../assets/animations/parent-support/poster.webp" width="1280" height="720" alt="Parent and child in separate rooms with a shared reward summary"><video hidden loop muted playsinline preload="none" width="1280" height="720" aria-hidden="true"></video><button hidden class="parent-story-control">Pause animation</button></parent-support-story><figcaption><p data-story-status role="status"></p></figcaption></figure>
+<button id="report">Update measurement</button><pre id="result">Waiting for media…</pre>
+<script>
+const reduced=new URLSearchParams(location.search).get('motion')==='reduce';
+const originalMatchMedia=window.matchMedia.bind(window);
+window.matchMedia=q=>q==='(prefers-reduced-motion: reduce)'?{matches:reduced,addEventListener(){},removeEventListener(){}}:originalMatchMedia(q);
+function report(){const v=document.querySelector('video'),i=document.querySelector('img'),q=v.getVideoPlaybackQuality();document.querySelector('#result').textContent=JSON.stringify({simulatedReducedMotion:reduced,src:v.getAttribute('src'),paused:v.paused,hidden:v.hidden,time:v.currentTime,duration:Number.isFinite(v.duration)?v.duration:null,videoSize:[v.videoWidth,v.videoHeight],posterSize:[i.naturalWidth,i.naturalHeight],totalFrames:q.totalVideoFrames,droppedFrames:q.droppedVideoFrames,loop:v.loop,muted:v.muted,error:v.error?.message||null,resources:performance.getEntriesByType('resource').filter(x=>/parent-support\.(mp4|js)|poster.webp/.test(x.name)).map(x=>({file:x.name.split('/').pop(),bytes:x.transferSize,durationMs:Math.round(x.duration)}))},null,2);}
+document.querySelector('#report').addEventListener('click',report);
+document.querySelector('video').addEventListener('playing',report);window.addEventListener('load',()=>setTimeout(report,800));
+</script><script defer src="../parent-support.js"></script></html>

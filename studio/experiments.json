@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "title": "Simplified the carrying handle and wire guards",
+      "detail": "In the December 2 run, lower curve subdivisions removed 2,056 triangles and 37,784 bytes. Both exports contain five materials. The average absolute RGB difference across the visible object was 2.47 levels out of 255 in one fixed-camera render."
+    },
+    {
+      "title": "Placed the model on the outdoor break card",
+      "detail": "The browser demo displays a 16,708-byte WebP illustration. Opening Field Studio lets you inspect the GLB. The web page requests that model when you select View in 3D."
+    },
+    {
+      "title": "Kept the Blender scene editable",
+      "detail": "The source scene keeps the enameled reservoir, diffuser, rails, handle, and wick control as separate parts. The exporter batches the web geometry by material."
+    },
+    {
+      "title": "Next experiment · mobile rendering",
+      "detail": "Measure first interaction on a phone and compare it with the current build on the same device. Transfer size alone does not establish faster rendering."
+    }
+  ]
+}

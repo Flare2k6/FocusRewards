@@ -1,0 +1,28 @@
+/* Self-contained parent story; preserves the existing dashboard and child animation. */
+parent-support-story{display:block;position:relative;min-width:0;aspect-ratio:16/9;overflow:hidden;background:#dde9d6;border-radius:18px}
+parent-support-story img,parent-support-story video{display:block;width:100%;height:100%;object-fit:contain}
+parent-support-story video{position:absolute;inset:0}
+parent-support-story [hidden]{display:none!important}
+parent-support-story .parent-story-control{position:absolute;right:14px;bottom:14px;min-height:44px;padding:10px 16px;border:1px solid #fff4dd;border-radius:999px;background:#174b3f;color:#fffef6;font:600 .875rem/1.3 system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 10px #174b3f22}
+parent-support-story .parent-story-control:focus-visible{outline:3px solid #ffd05f;outline-offset:3px}
+.parent-story{grid-column:1/-1;min-width:0;margin:0 0 18px;background:#fffef6;border:1px solid var(--line,#dcebd8);border-radius:20px;overflow:hidden;box-shadow:0 18px 45px #11452f0c}
+.parent-story figcaption{padding:22px 26px;color:#174b3f}
+.parent-story figcaption strong{display:block;font-size:clamp(1.25rem,2vw,1.65rem);line-height:1.25;margin:0 0 10px}
+.parent-story figcaption p{font-size:1rem;line-height:1.65;margin:0;max-width:78ch}
+.parent-story .parent-story-note{margin-top:12px;font-size:.875rem;color:#456456}
+.parent-story details{margin-top:14px;font-size:.9375rem;line-height:1.65}
+.parent-story summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600}
+.parent-story details p{font-size:.9375rem;padding:0 0 10px}
+.parent-story [data-story-status]:empty{display:none}
+.parent-story [data-story-status]{padding-top:10px;font-size:.875rem}
+.parent-story-page{max-width:1180px;margin:auto;padding:70px 24px}
+.parent-story-page h1{font-size:clamp(2.1rem,5vw,3.8rem);line-height:1.1;max-width:17ch;margin:12px 0 22px}
+.parent-story-intro{max-width:70ch;font-size:1.125rem;line-height:1.7;margin-bottom:30px}
+.parent-story-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:32px 0}
+.parent-story-steps article{padding:22px;border:1px solid #dcebd8;border-radius:14px;background:#fff}
+.parent-story-steps h2{font-size:1.25rem;margin:0 0 12px;line-height:1.3}
+.parent-story-steps p{font-size:1rem;line-height:1.6;margin:0}
+.parent-story-skip{position:fixed;left:16px;top:-100px;z-index:1000;background:#174b3f;color:white;padding:14px;border-radius:8px}
+.parent-story-skip:focus{top:12px}
+@media(max-width:680px){.parent-story figcaption{padding:18px}.parent-story-steps{grid-template-columns:1fr}.parent-story-page{padding:38px 18px}parent-support-story .parent-story-control{right:8px;bottom:8px;padding:8px 12px;font-size:.8125rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

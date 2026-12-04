@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#214433">
+  <title>Field Studio · FocusRewards</title>
+  <link rel="stylesheet" href="../focus-model.css">
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="../focus-model.js"></script>
+  <script defer src="studio.js"></script>
+</head>
+<body>
+  <header><div class="mast"><span class="brand-mark" aria-hidden="true">✦</span><strong>FocusRewards</strong><span class="slash">/</span> Field Studio</div><a href="#notes">Build notes</a></header>
+  <main>
+    <div class="intro"><div><p class="eyebrow">FocusRewards asset workshop</p><h1>Trail lantern<span>.</span></h1></div><p>A pocket of warm light for the app’s outdoor break card. Inspect the model, then compare what changed between the two Blender exports.</p></div>
+    <div class="bench">
+      <section class="scene" aria-label="Model inspector">
+        <div class="scene-top"><span>Model inspector</span><span>GLB / 3D</span></div>
+        <focus-model src="../assets/models/trail-lantern.glb" label="Trail lantern" elevation="13"><img src="../assets/models/trail-lantern.webp" alt="A pine-green camping lantern with brass crosswires, an amber diffuser and a curved handle." width="560" height="560"></focus-model>
+        <div class="scene-foot"><span>Blender studio render</span><span>Pine · Brass · Amber</span></div>
+      </section>
+      <aside class="experiment">
+        <p class="eyebrow">Geometry experiment</p><h2>Less wire geometry.<br>Same lantern.</h2>
+        <p>The handle and guard wires used the same dense curve settings as larger parts. I reduced their subdivisions and kept the camera, materials and lighting fixed.</p>
+        <dl><div><dt>Model size</dt><dd>130,976 <span>→</span> <b>93,192 B</b></dd></div><div><dt>Triangles</dt><dd>6,536 <span>→</span> <b>4,480</b></dd></div><div><dt>Materials</dt><dd>5 in both exports</dd></div></dl>
+        <a class="action" href="#comparison">Compare the renders</a>
+      </aside>
+    </div>
+    <section id="comparison" class="compare">
+      <div><p class="eyebrow">Visual check</p><h2>Inspect the silhouette.</h2><p>Move the divider across the carrying handle and diagonal wire guards to compare the original and simplified geometry.</p>
+        <label for="wipe">Comparison divider</label><input id="wipe" type="range" min="0" max="100" value="50" aria-valuetext="50 percent original">
+        <div class="ends"><span>Original on left</span><span>Simplified on right</span></div></div>
+      <div id="compare-stage" class="compare-stage"><img src="lantern-after.webp" width="560" height="560" alt="Simplified lantern render"><div class="original"><img src="lantern-before.webp" width="560" height="560" alt="Original lantern render"></div><div class="divider"></div></div>
+    </section>
+    <section id="notes">
+      <div class="section-head"><div><p class="eyebrow">Research &amp; implementation</p><h2>Build notes</h2></div><p id="feed-status" role="status">Saved build record</p></div>
+      <ol id="entries"><li><strong>Building the trail lantern</strong><p>Blender generated an editable scene, a portable GLB and a still render for the app.</p></li></ol>
+      <details><summary>How the next AI experiment works</summary><p>Pick one change that has a measurable effect. Save a reference export. Change one setting and run the same checks on both versions. Compare file size, triangle count and the rendered silhouette. Record the result, including a regression or an inconclusive test, before choosing the next experiment.</p></details>
+      <div class="refs"><span>Source notes</span><a href="https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html">Blender’s glTF exporter</a><a href="https://modelviewer.dev/examples/loading/">On-demand 3D examples</a><a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices/">OpenAI evaluation practices</a></div>
+    </section>
+  </main>
+</body>
+</html>

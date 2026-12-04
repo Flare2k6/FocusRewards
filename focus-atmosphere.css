@@ -1,0 +1,24 @@
+/* Original garden landscape, shared by the website and app. Static and inexpensive. */
+body{background-color:#f5f9ef;background-image:url('assets/focus-landscape.svg'),radial-gradient(ellipse at 85% 8%,#ffe6a73d,transparent 35rem),linear-gradient(150deg,#f9fcf6 0%,#e9f3e4 50%,#f8faf0 100%);background-repeat:no-repeat;background-position:center top,center top,center;background-size:100% auto,100% 65rem,100% 100%}
+.hero{background:radial-gradient(ellipse at 74% 38%,#f8d77726,transparent 40%),linear-gradient(115deg,#f4faee88,#e0efdc55);border-bottom:1px solid #adc6a540}
+.hero-visual{filter:drop-shadow(0 22px 32px #2a543515)}
+.mission,.loop,.how-it-works{background-color:#ffffffa6}
+.parent-experience{background:radial-gradient(ellipse at 12% 12%,#d3e6c266,transparent 55%),linear-gradient(145deg,#e8f3e5aa,#fff9e8aa);border-block:1px solid #c1d6b755}
+.parent-story{border-color:#c7d9be;box-shadow:0 22px 65px #204b3510}
+.shop{background:radial-gradient(ellipse at 90% 15%,#ffdea352,transparent 32rem),#f8fbf3a6}
+.site-footer{background:#e4efdd}
+.app-header{background:#fbfdf6d9;border-bottom-color:#c8d9be;border-radius:0 0 22px 22px}
+.app-shell{position:relative}
+.app-shell .welcome-row{padding:26px 30px;background:linear-gradient(112deg,#fffef8ed,#e8f1deed);border:1px solid #cbdcbf;border-radius:24px;box-shadow:0 12px 38px #2d563809;position:relative;overflow:hidden}
+.app-shell .welcome-row:after{content:'✦';position:absolute;right:225px;top:-42px;font-size:190px;line-height:1;color:#b7cda322;pointer-events:none;transform:rotate(12deg)}
+.app-shell .role-switch,.app-shell .welcome-row>div{position:relative;z-index:1}
+.app-shell .preview-note{background:#fcfff6e8;border-color:#cbdcbe;color:#395337}
+.app-shell .card,.app-shell .reward-card,.app-shell .request-row{box-shadow:0 8px 26px #244e3107;border-color:#d5e1cd}
+.app-shell .focus-card{box-shadow:0 18px 48px #244e3111;border-color:#c3d5b7}
+.app-shell .parent-story{margin-top:30px}
+.app-shell .parent-story figcaption strong{font-size:1.25rem}
+.app-shell .parent-story figcaption p{font-size:.9375rem}
+.app-shell .parent-story .parent-story-note{font-size:.875rem}
+.app-footer{margin-top:40px;padding-bottom:28px}
+@media(min-width:1800px){body{background-size:1800px auto,100% 65rem,100% 100%}}
+@media(max-width:700px){body{background-size:auto 900px,100% 65rem,100% 100%;background-position:62% top,center top,center}.app-shell .welcome-row{padding:22px 20px;border-radius:20px}.app-shell .welcome-row:after{right:-20px;top:0;font-size:150px}.app-header{border-radius:0}.app-shell .parent-story{margin-top:24px}}
